@@ -1,0 +1,391 @@
+@import url("https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;600&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(145deg, #0b2a1f 0%, #1c3e2d 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Cairo", "Amiri", sans-serif;
+  padding: 1rem;
+}
+
+/* القسم الرئيسي - تصميم رمضاني بشعور دافئ */
+.ramadan-section {
+  max-width: 900px;
+  width: 100%;
+  background: rgba(255, 245, 220, 0.08);
+  backdrop-filter: blur(6px);
+  border: 2px solid rgba(209, 179, 121, 0.4);
+  border-radius: 60px 60px 40px 40px;
+  box-shadow:
+    0 30px 45px -15px rgba(0, 0, 0, 0.6),
+    inset 0 0 0 2px rgba(255, 215, 140, 0.2);
+  padding: 2.5rem 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+/* زخارف فانوس علوية وسفلية (خلفية) */
+.lantern-bg {
+  position: absolute;
+  top: -10px;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.2;
+}
+
+.lantern-bg span {
+  position: absolute;
+  font-size: 7rem;
+  filter: drop-shadow(0 0 8px gold);
+  animation: floatLight 5s infinite alternate ease-in-out;
+}
+
+.lantern-bg span:nth-child(1) {
+  top: 10px;
+  left: 5%;
+  transform: rotate(-10deg);
+  animation-delay: 0s;
+}
+.lantern-bg span:nth-child(2) {
+  bottom: 0px;
+  right: 2%;
+  font-size: 6rem;
+  transform: rotate(15deg);
+  animation-delay: 1s;
+}
+.lantern-bg span:nth-child(3) {
+  top: 40%;
+  left: 80%;
+  font-size: 5rem;
+  animation-delay: 0.5s;
+}
+.lantern-bg span:nth-child(4) {
+  top: 70%;
+  left: 10%;
+  font-size: 5.5rem;
+  animation-delay: 1.3s;
+}
+
+/* المحتوى فوق الخلفية */
+.content {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+/* اسم شيماء بشكل فني */
+.name-title {
+  font-size: 5rem;
+  font-weight: 700;
+  font-family: "Amiri", serif;
+  color: #f9e6c2;
+  text-shadow:
+    0 0 8px #e9b13b,
+    0 0 20px #d48d34,
+    0 4px 15px #1e4d2e;
+  margin-bottom: 0.5rem;
+  line-height: 1.2;
+  position: relative;
+  animation: gentlePulse 3s infinite ease-in-out;
+  letter-spacing: 2px;
+}
+
+.name-title::before {
+  content: "❀";
+  font-size: 3rem;
+  color: #edb86b;
+  position: absolute;
+  right: -30px;
+  top: -10px;
+  opacity: 0.7;
+  animation: twinkle 2s infinite;
+}
+
+.name-title::after {
+  content: "❀";
+  font-size: 3rem;
+  color: #edb86b;
+  position: absolute;
+  left: -30px;
+  bottom: -10px;
+  opacity: 0.7;
+  animation: twinkle 2s infinite reverse;
+}
+
+/* عبارات رومانسية رمضانية */
+.romantic-text {
+  text-align: center;
+  background: rgba(10, 30, 20, 0.6);
+  backdrop-filter: blur(3px);
+  border-radius: 80px 20px 80px 20px;
+  padding: 1.8rem 2rem;
+  border: 1px solid #c9a458;
+  box-shadow:
+    0 10px 20px rgba(0, 0, 0, 0.3),
+    inset 0 0 30px #ffefc040;
+  max-width: 650px;
+  margin: 0.5rem 0;
+}
+
+.romantic-text p {
+  font-size: 2rem;
+  font-weight: 500;
+  color: #ffeec2;
+  margin-bottom: 0.5rem;
+  line-height: 1.6;
+  text-shadow: 0 2px 5px #2b4b2b;
+}
+
+.romantic-text p:last-child {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #fcd48e;
+  margin-top: 1.2rem;
+}
+
+.small-heart {
+  display: inline-block;
+  animation: heartbeat 1.5s infinite;
+  font-size: 2.5rem;
+  filter: drop-shadow(0 0 6px #ff8a8a);
+  margin: 0 0.3rem;
+}
+
+/* عناصر هلال ونجوم متحركة */
+.moon-star {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  margin: 0.5rem 0 1rem;
+  flex-wrap: wrap;
+}
+
+.crescent {
+  font-size: 4.5rem;
+  filter: drop-shadow(0 0 15px #f7d654);
+  animation: rotateMoon 8s infinite linear;
+  transform-origin: center;
+  display: inline-block;
+}
+
+.stars span {
+  font-size: 2.8rem;
+  margin: 0 5px;
+  animation: starGlow 2.2s infinite alternate;
+  display: inline-block;
+}
+
+.stars span:nth-child(2) {
+  animation-delay: 0.5s;
+}
+.stars span:nth-child(3) {
+  animation-delay: 1s;
+}
+
+/* دعاء أو تهنئة قصيرة */
+.greeting-box {
+  background: linear-gradient(145deg, #2d4f37, #1d3a25);
+  border-radius: 50px;
+  padding: 1.2rem 2.5rem;
+  border-right: 8px solid #eec77e;
+  border-left: 8px solid #eec77e;
+  transform: skewX(-3deg);
+  box-shadow: 0 0 25px #ffd96660;
+  margin: 0.8rem 0;
+}
+
+.greeting-box h2 {
+  font-size: 2.5rem;
+  color: #fbe5b1;
+  font-weight: 600;
+  transform: skewX(3deg);
+  text-shadow: 0 2px 0 #1c421c;
+  letter-spacing: 1px;
+}
+
+.greeting-box h2 span {
+  color: #ffe074;
+  font-size: 2.8rem;
+}
+
+/* فاصل زخرفي */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: #ddb56b;
+  font-size: 2rem;
+  width: 100%;
+  justify-content: center;
+}
+
+.divider-line {
+  height: 2px;
+  width: 120px;
+  background: linear-gradient(90deg, transparent, #dbb86b, transparent);
+}
+
+/* عبارة خاصة لشيماء */
+.special-line {
+  font-size: 1.9rem;
+  color: #f3d59b;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 0.5rem 2rem;
+  border-radius: 40px;
+  border: 1px dashed #cb9e5b;
+  font-family: "Amiri", serif;
+  text-align: center;
+}
+
+/* animations */
+@keyframes gentlePulse {
+  0% {
+    text-shadow:
+      0 0 8px #e9b13b,
+      0 0 20px #d48d34,
+      0 4px 15px #1e4d2e;
+  }
+  50% {
+    text-shadow:
+      0 0 18px #f7c56e,
+      0 0 35px #d48d34,
+      0 4px 25px #2b6e3b;
+  }
+  100% {
+    text-shadow:
+      0 0 8px #e9b13b,
+      0 0 20px #d48d34,
+      0 4px 15px #1e4d2e;
+  }
+}
+
+@keyframes floatLight {
+  0% {
+    transform: translateY(0px) rotate(-5deg);
+    opacity: 0.15;
+  }
+  100% {
+    transform: translateY(-15px) rotate(5deg);
+    opacity: 0.35;
+  }
+}
+
+@keyframes twinkle {
+  0% {
+    opacity: 0.3;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes heartbeat {
+  0% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.2);
+  }
+  35% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.1);
+  }
+  55% {
+    transform: scale(1);
+  }
+}
+
+@keyframes rotateMoon {
+  0% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(5deg);
+  }
+  75% {
+    transform: rotate(-5deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes starGlow {
+  0% {
+    opacity: 0.5;
+    filter: drop-shadow(0 0 2px gold);
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 18px #ffdb8e);
+    transform: scale(1.1);
+  }
+}
+
+/* تأثير الفوانيس المتحركة (إضافي) */
+.lantern-animation {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  margin: 15px 0 5px;
+}
+
+.lantern-animation span {
+  font-size: 2.5rem;
+  animation: swing 4s infinite alternate;
+  filter: drop-shadow(0 5px 5px #261d0d);
+}
+
+.lantern-animation span:nth-child(2) {
+  animation-delay: 0.7s;
+}
+.lantern-animation span:nth-child(3) {
+  animation-delay: 1.3s;
+}
+
+@keyframes swing {
+  0% {
+    transform: rotate(5deg) translateY(0);
+  }
+  100% {
+    transform: rotate(-8deg) translateY(-7px);
+  }
+}
+
+/* تحسين للجوال */
+@media (max-width: 600px) {
+  .name-title {
+    font-size: 3.8rem;
+  }
+  .romantic-text p {
+    font-size: 1.6rem;
+  }
+  .greeting-box h2 {
+    font-size: 1.8rem;
+  }
+  .name-title::before,
+  .name-title::after {
+    font-size: 2rem;
+  }
+}
